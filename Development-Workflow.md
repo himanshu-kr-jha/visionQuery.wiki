@@ -30,7 +30,8 @@ flowchart LR
     t -- ready --> pr([tech lead opens PR])
     pr --> r{pr-reviewer}
     r -- findings --> dev2[developer fixes]
-    dev2 --> t
+    dev2 -- code changed --> t
+    dev2 -- no code change --> r
     r -- ready to merge --> m([CI green: squash-merge, issue closes])
 ```
 
@@ -92,7 +93,7 @@ Every PR uses the template: what changes for the product, how it was built test-
 Before merging:
 
 - All CI checks pass (lint, format, type check, import contracts, tests).
-- The tester said "ready for PR" on the final branch.
+- The tester said "ready for PR" on the latest code change; until CI exists, its verdict on the final commit stands in for CI.
 - The pr-reviewer said "ready to merge", with every blocking finding addressed.
 - Review threads are resolved.
 
