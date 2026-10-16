@@ -9,6 +9,34 @@ Each milestone is an issue labelled `milestone`, and each piece of work is a sub
 Every task has acceptance criteria written so a test can check them.
 Work proceeds in order: the lowest open task of the earliest open milestone, unless there is a reason to change it.
 
+## The team
+
+Development is done by a team of Claude Code agents, defined in [`.claude/agents/`](https://github.com/himanshu-kr-jha/visionQuery/tree/develop/.claude/agents), coordinated by the main session acting as tech lead.
+
+| Agent | Model | Role |
+|---|---|---|
+| **tech lead** (main session) | | Picks the issue, hands it through the team, opens and merges the PR, escalates to the human owner. |
+| **senior-developer** | Opus | Builds features and spikes, test-first, on the issue's branch. |
+| **developer** | Sonnet | Fixes what the tester, the reviewer or CI finds, and bug issues. Never widens scope. |
+| **tester** | Sonnet | Verifies a branch before any PR exists: full checks, real coverage of each acceptance criterion, end-to-end use. Never edits code. |
+| **pr-reviewer** | Opus | Reviews the PR against the issue, glossary and ADRs, judges product impact, gives the merge verdict. Never edits code. |
+
+```mermaid
+flowchart LR
+    lead([tech lead picks issue]) --> sd[senior-developer<br/>builds test-first]
+    sd --> t{tester}
+    t -- not ready --> dev[developer fixes]
+    dev --> t
+    t -- ready --> pr([tech lead opens PR])
+    pr --> r{pr-reviewer}
+    r -- findings --> dev2[developer fixes]
+    dev2 --> t
+    r -- ready to merge --> m([CI green: squash-merge, issue closes])
+```
+
+A finding that bounces three times, or anything that would change an ADR, a glossary term or an issue's acceptance criteria, goes to the human owner instead of being decided by the team.
+Tester and reviewer verdicts are posted on the PR so the history is visible.
+
 ## Test-driven
 
 1. Write a test for an acceptance criterion and watch it fail.
@@ -64,7 +92,8 @@ Every PR uses the template: what changes for the product, how it was built test-
 Before merging:
 
 - All CI checks pass (lint, format, type check, import contracts, tests).
-- The `pr-reviewer` agent has reviewed it: it runs every check, compares the change with the issue's acceptance criteria, the glossary and the ADRs, and reports the product impact with a verdict.
+- The tester said "ready for PR" on the final branch.
+- The pr-reviewer said "ready to merge", with every blocking finding addressed.
 - Review threads are resolved.
 
 ## Releases
