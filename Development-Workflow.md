@@ -1,0 +1,77 @@
+# Development Workflow
+
+The authoritative rules are in [`CLAUDE.md`](https://github.com/himanshu-kr-jha/visionQuery/blob/develop/CLAUDE.md); this page explains them for people.
+
+## Planning
+
+Work is GitHub issues.
+Each milestone is an issue labelled `milestone`, and each piece of work is a sub-issue labelled `task` (or `spike` for investigations).
+Every task has acceptance criteria written so a test can check them.
+Work proceeds in order: the lowest open task of the earliest open milestone, unless there is a reason to change it.
+
+## Test-driven
+
+1. Write a test for an acceptance criterion and watch it fail.
+2. Write the least code that makes it pass.
+3. Refactor with the tests green.
+
+An issue is closed only by a merged pull request whose CI is green and whose tests cover all its acceptance criteria.
+Bugs start with a failing test that reproduces them as closely as possible to how an Operator would hit them.
+
+## Branches
+
+```mermaid
+gitGraph
+    commit id: "init"
+    branch develop
+    checkout develop
+    branch feature/2-uv-workspace
+    commit id: "test + feat"
+    checkout develop
+    merge feature/2-uv-workspace
+    branch release/v1.0.0
+    commit id: "release fixes"
+    checkout main
+    merge release/v1.0.0 tag: "v1.0.0"
+    checkout develop
+    merge release/v1.0.0
+```
+
+| Branch | Purpose |
+|---|---|
+| `main` | Released code only. Every merge is a release, tagged `vMAJOR.MINOR.PATCH`. |
+| `develop` | Integration. The default branch; every feature PR targets it. |
+| `feature/<issue>-<slug>`, `fix/...`, `chore/...`, `docs/...` | Short-lived work branches from `develop`. |
+| `release/vX.Y.Z` | Cut from `develop` when a version is complete; only fixes; merged into `main` and back into `develop`. |
+| `hotfix/vX.Y.Z` | Urgent fixes from `main`, merged into `main` and `develop`. |
+
+Nobody pushes directly to `main` or `develop`; both require a pull request.
+Feature PRs are squash-merged; releases use merge commits.
+
+## Commits
+
+[Conventional Commits](https://www.conventionalcommits.org/): `type(scope): imperative subject`.
+
+- Types: `feat`, `fix`, `test`, `refactor`, `docs`, `chore`, `ci`, `build`, `perf`.
+- Scope: the package or area (`memory`, `perception`, `web`...).
+- The body references the issue (`Refs #12`); the PR description closes it (`Closes #12`).
+
+Commits, PRs, issues and comments carry no AI-agent attribution of any kind.
+
+## Pull requests
+
+Every PR uses the template: what changes for the product, how it was built test-first, and a checklist.
+Before merging:
+
+- All CI checks pass (lint, format, type check, import contracts, tests).
+- The `pr-reviewer` agent has reviewed it: it runs every check, compares the change with the issue's acceptance criteria, the glossary and the ADRs, and reports the product impact with a verdict.
+- Review threads are resolved.
+
+## Releases
+
+When every milestone of a version is closed, cut `release/vX.Y.Z` from `develop`, fix only what blocks the release, merge into `main`, tag it, and merge back into `develop`.
+
+## Glossary and decisions
+
+New domain concepts go into `CONTEXT.md` as they appear.
+Decisions that are hard to reverse, surprising and the result of a real trade-off get an ADR.
