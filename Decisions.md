@@ -16,6 +16,8 @@ This page is an index; the ADRs themselves give the reasons and the rejected alt
 | [0009](https://github.com/himanshu-kr-jha/visionQuery/blob/develop/docs/adr/0009-reasoner-uses-typed-tools-and-answers-cite-evidence.md) | Reasoner uses typed tools; Answers cite Evidence | Grounding is enforced in code, not hoped for in a prompt. |
 | [0010](https://github.com/himanshu-kr-jha/visionQuery/blob/develop/docs/adr/0010-descriptions-are-made-on-demand.md) | Descriptions made on demand | Cost scales with Questions asked, not camera-hours. |
 | [0011](https://github.com/himanshu-kr-jha/visionQuery/blob/develop/docs/adr/0011-checksummed-sql-migrations-instead-of-alembic.md) | Checksummed SQL migrations, not Alembic | TimescaleDB and pgvector DDL is natural in SQL. |
+| [0012](https://github.com/himanshu-kr-jha/visionQuery/blob/develop/docs/adr/0012-one-runtime-package-every-process-starts-with.md) | One runtime package every process starts with | Settings, scrubbed JSON logs and metrics work the same in every service, and camera credentials never reach the logs. |
+| [0013](https://github.com/himanshu-kr-jha/visionQuery/blob/develop/docs/adr/0013-one-image-per-deployment-run-with-compose-and-make-up.md) | One image per Deployment, run with Compose and `make up` | One build and one version for every process, and a start that never runs stale code or skips a failed migration. |
 
 ## Changing a decision
 
