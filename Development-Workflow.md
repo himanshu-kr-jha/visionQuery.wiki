@@ -35,8 +35,15 @@ flowchart LR
     r -- ready to merge --> m([CI green: squash-merge, issue closes])
 ```
 
-A finding that bounces three times, or anything that would change an ADR, a glossary term or an issue's acceptance criteria, goes to the human owner instead of being decided by the team.
-Tester and reviewer verdicts are posted on the PR so the history is visible.
+How the team keeps moving:
+
+- **Pipelined.** The senior-developer hands an issue back and starts the next one straight away in its own git worktree, while the tester, developer and pr-reviewer finish the previous one. No two agents share a working tree.
+- **Two fix rounds at most.** After two rounds of fixes, only security or correctness defects still block. Every other finding is filed as one follow-up issue under the same milestone, and the PR merges.
+- **One stack-test run per PR.** The tester runs the slow full-stack tests on each PR head; the pr-reviewer runs `make check` and reads the change.
+- **Docs and config changes** are checked by the pr-reviewer alone, with no tester run.
+
+A security or correctness defect left after two rounds, or anything that would change an ADR, a glossary term or an issue's acceptance criteria, goes to the human owner instead of being decided by the team.
+Hand-backs and verdicts are posted on the PR (or on the issue before the PR exists) so the history is visible.
 
 ## Test-driven
 
@@ -93,8 +100,8 @@ Every PR uses the template: what changes for the product, how it was built test-
 Before merging:
 
 - All CI checks pass (lint, format, type check, import contracts, tests).
-- The tester said "ready for PR" on the latest code change; until CI exists, its verdict on the final commit stands in for CI.
-- The pr-reviewer said "ready to merge", with every blocking finding addressed.
+- The tester said "ready for PR" on the latest code change; until CI exists, its verdict on the final commit stands in for CI (for docs-only or config-only changes, the pr-reviewer's verdict does).
+- The pr-reviewer said "ready to merge", or two fix rounds are done, no security or correctness finding remains, and the rest is filed as a follow-up issue.
 - Review threads are resolved.
 
 ## Releases
