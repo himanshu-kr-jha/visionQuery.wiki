@@ -9,18 +9,20 @@ Progress is tracked in the GitHub milestone [v1.0.0](https://github.com/himanshu
 
 ## Milestones
 
-| Milestone | Issue | Ends with this demo |
-|---|---|---|
-| **M0 Scaffold** | [#1](https://github.com/himanshu-kr-jha/visionQuery/issues/1) | The stack starts healthy with fake cameras, and CI enforces every quality gate. |
-| **M1 Cameras and Footage** | [#10](https://github.com/himanshu-kr-jha/visionQuery/issues/10) | Add cameras, watch live, scrub back through Footage, see Gaps. |
-| **M2a Model spike** | [#18](https://github.com/himanshu-kr-jha/visionQuery/issues/18) | Every model chosen by measurement on the dev GPU, plus an evaluation set of people labelled across cameras. |
-| **M2 Perception** | [#25](https://github.com/himanshu-kr-jha/visionQuery/issues/25) | Tracks with Keyframes appear live for every camera. |
-| **M3 Finding people** | [#35](https://github.com/himanshu-kr-jha/visionQuery/issues/35) | Describe a person, get Candidates, set an Anchor. |
-| **M4 Linking and Following** | [#41](https://github.com/himanshu-kr-jha/visionQuery/issues/41) | Follow an Anchor across cameras, confirm and reject Links. |
-| **M5 Reasoner and Answers** | [#51](https://github.com/himanshu-kr-jha/visionQuery/issues/51) | The v1 definition of done. |
-| **M6 Cases and retention** | [#58](https://github.com/himanshu-kr-jha/visionQuery/issues/58) | Cases protect Footage from expiry, and Answers say what has expired. |
+| Milestone | Issue | Ends with this demo | Status |
+|---|---|---|---|
+| **M0 Scaffold** | [#1](https://github.com/himanshu-kr-jha/visionQuery/issues/1) | The stack starts healthy with fake cameras, and CI enforces every quality gate. | Done |
+| **M1 Cameras and Footage** | [#10](https://github.com/himanshu-kr-jha/visionQuery/issues/10) | Add cameras, watch live, scrub back through Footage, see Gaps. | Next |
+| **M2a Model spike** | [#18](https://github.com/himanshu-kr-jha/visionQuery/issues/18) | Every model chosen by measurement on the dev GPU, plus an evaluation set of people labelled across cameras. | Planned |
+| **M2 Perception** | [#25](https://github.com/himanshu-kr-jha/visionQuery/issues/25) | Tracks with Keyframes appear live for every camera. | Planned |
+| **M3 Finding people** | [#35](https://github.com/himanshu-kr-jha/visionQuery/issues/35) | Describe a person, get Candidates, set an Anchor. | Planned |
+| **M4 Linking and Following** | [#41](https://github.com/himanshu-kr-jha/visionQuery/issues/41) | Follow an Anchor across cameras, confirm and reject Links. | Planned |
+| **M5 Reasoner and Answers** | [#51](https://github.com/himanshu-kr-jha/visionQuery/issues/51) | The v1 definition of done. | Planned |
+| **M6 Cases and retention** | [#58](https://github.com/himanshu-kr-jha/visionQuery/issues/58) | Cases protect Footage from expiry, and Answers say what has expired. | Planned |
 
 Each milestone ends in something demonstrable end to end, not a finished layer.
+
+**Hardening** ([#86](https://github.com/himanshu-kr-jha/visionQuery/issues/86)) collects review follow-ups that make finished work more robust; it never blocks a milestone.
 
 ## After v1
 
